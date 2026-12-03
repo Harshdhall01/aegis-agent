@@ -1,0 +1,12 @@
+{
+  "name": "@aegis/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AegisAgent Next.js command center (Phase 4)",
+  "license": "MIT",
+  "scripts": {
+    "dev": "echo 'web: implemented in Phase 4'",
+    "build": "echo 'web: implemented in Phase 4'",
+    "test": "echo 'web: implemented in Phase 4'"
+  }
+}

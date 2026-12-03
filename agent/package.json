@@ -1,0 +1,13 @@
+{
+  "name": "@aegis/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AegisAgent A2A server, x402 middleware, Hedera, ENS and Uniswap clients (Phase 3)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'agent: implemented in Phase 3'",
+    "build": "echo 'agent: implemented in Phase 3'",
+    "test": "echo 'agent: implemented in Phase 3'"
+  }
+}

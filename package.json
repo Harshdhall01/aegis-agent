@@ -1,0 +1,22 @@
+{
+  "name": "aegis-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AegisAgent: trustless DeFi guard and x402 risk oracle for the ETHGlobal Agentic Markets Hackathon",
+  "license": "MIT",
+  "workspaces": [
+    "agent",
+    "web"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "agent:dev": "npm run dev --workspace agent",
+    "web:dev": "npm run dev --workspace web",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "contracts:build": "cd contracts && forge build",
+    "contracts:test": "cd contracts && forge test -vvv"
+  }
+}
