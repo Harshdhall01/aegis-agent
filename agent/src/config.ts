@@ -5,7 +5,8 @@ import { z } from "zod";
 
 const here = dirname(fileURLToPath(import.meta.url));
 // The single .env lives in the repo root (agent/src -> ../../.env)
-loadDotenv({ path: resolve(here, "../../.env") });
+export const ENV_PATH = resolve(here, "../../.env");
+loadDotenv({ path: ENV_PATH });
 
 const hexKey = z.string().regex(/^0x[0-9a-fA-F]{64}$/, "must be a 0x-prefixed 32-byte hex private key");
 const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/, "must be a 0x-prefixed 20-byte address");

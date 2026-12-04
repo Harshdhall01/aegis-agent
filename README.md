@@ -57,7 +57,7 @@ See [`contracts/README.md`](./contracts/README.md) for hook design, tests and th
 - [x] **Phase 2:** Foundry setup, `AegisVolatilityGuardHook.sol`, tests, Base Sepolia deploy script
 - [ ] **Phase 3:** Agent
   - [x] 3a: ENS policy reader (Sepolia) and hook policy sync
-  - [ ] 3b: Hedera HCS audit log and Schedule Service
+  - [x] 3b: Hedera HCS audit log and Schedule Service
   - [ ] 3c: Uniswap Trading API client and Groq risk brain
   - [ ] 3d: A2A server and x402 payments
   - [ ] 3e: ERC-8004 identity and reputation

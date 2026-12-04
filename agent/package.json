@@ -11,14 +11,19 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "read-policy": "tsx src/cli/readPolicy.ts",
-    "sync-policy": "tsx src/cli/syncPolicy.ts"
+    "sync-policy": "tsx src/cli/syncPolicy.ts",
+    "hedera-setup": "tsx src/cli/hederaSetup.ts",
+    "audit-run": "tsx src/cli/auditRun.ts",
+    "audit-tail": "tsx src/cli/auditTail.ts"
   },
   "dependencies": {
+    "@hiero-ledger/sdk": "2.91.0",
     "dotenv": "^16.4.5",
     "viem": "^2.21.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@hiero-ledger/proto": "2.32.1",
     "@types/node": "^20.14.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
