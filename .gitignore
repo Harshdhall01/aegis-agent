@@ -22,6 +22,9 @@ coverage/
 contracts/out/
 contracts/cache/
 contracts/.env
+# local anvil / dry-run broadcasts (testnet broadcasts stay tracked as deploy proof)
+contracts/broadcast/*/31337/
+contracts/broadcast/**/dry-run/
 
 # OS / editor
 .DS_Store
