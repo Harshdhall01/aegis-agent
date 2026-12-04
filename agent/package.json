@@ -2,7 +2,7 @@
   "name": "@aegis/agent",
   "version": "0.1.0",
   "private": true,
-  "description": "AegisAgent: ENS policy reader, Uniswap v4 hook sync, Hedera HCS/Schedule, Groq Risk Brain, and A2A + x402 Paid Oracle",
+  "description": "AegisAgent: ENS policy reader, Uniswap v4 hook sync, Hedera HCS/Schedule, Groq Risk Brain, A2A + x402 Paid Oracle, and ERC-8004 Reputation",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -17,7 +17,9 @@
     "audit-run": "tsx src/cli/auditRun.ts",
     "audit-tail": "tsx src/cli/auditTail.ts",
     "brain-run": "tsx src/cli/brainRun.ts",
-    "x402-demo": "tsx src/cli/x402Demo.ts"
+    "x402-demo": "tsx src/cli/x402Demo.ts",
+    "erc8004-register": "tsx src/cli/erc8004Register.ts",
+    "erc8004-feedback": "tsx src/cli/erc8004Feedback.ts"
   },
   "dependencies": {
     "@hiero-ledger/sdk": "2.91.0",

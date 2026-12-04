@@ -19,6 +19,10 @@ export interface AgentCard {
   version: string;
   url: string;
   ensName: string;
+  registrations?: Array<{
+    agentId: string;
+    agentRegistry: string;
+  }>;
   provider: {
     organization: string;
     url: string;
@@ -28,6 +32,7 @@ export interface AgentCard {
     pushNotifications: boolean;
     stateTransitionHistory: boolean;
     x402Payments: boolean;
+    erc8004Reputation: boolean;
   };
   authentication: {
     schemes: string[];
@@ -43,15 +48,28 @@ export function buildAgentCard(opts: {
   oraclePriceUsd: string;
   hookAddress: string;
   hederaAccountId?: string;
+  erc8004AgentId?: string;
+  erc8004IdentityRegistry?: string;
 }): AgentCard {
   const cleanUrl = opts.baseUrl.replace(/\/+$/, "");
+  const registrations =
+    opts.erc8004AgentId && opts.erc8004IdentityRegistry
+      ? [
+          {
+            agentId: opts.erc8004AgentId,
+            agentRegistry: `eip155:84532:${opts.erc8004IdentityRegistry}`,
+          },
+        ]
+      : undefined;
+
   return {
     name: "AegisAgent",
     description:
-      "Autonomous DeFi Risk & Liquidity Guardrail Agent. Reads live governance policy from ENS, monitors Uniswap v4 hook volatility on Base Sepolia, evaluates execution risk with Groq LLM, and sells x402-gated risk intelligence audited on Hedera HCS.",
+      "Autonomous DeFi Risk & Liquidity Guardrail Agent. Reads live governance policy from ENS, monitors Uniswap v4 hook volatility on Base Sepolia, evaluates execution risk with Groq LLM, sells x402-gated risk intelligence audited on Hedera HCS, and anchors ERC-8004 reputation to HCS consensus logs.",
     version: "0.1.0",
     url: `${cleanUrl}/a2a`,
     ensName: opts.ensName,
+    ...(registrations ? { registrations } : {}),
     provider: {
       organization: "AegisAgent (ETHGlobal Agentic Markets 2026)",
       url: cleanUrl,
@@ -61,6 +79,7 @@ export function buildAgentCard(opts: {
       pushNotifications: false,
       stateTransitionHistory: true,
       x402Payments: true,
+      erc8004Reputation: true,
     },
     authentication: {
       schemes: ["x402-hedera-hbar"],
@@ -72,7 +91,7 @@ export function buildAgentCard(opts: {
         id: "pool-volatility-oracle",
         name: "Pool Volatility & Risk Oracle",
         description: `Evaluates Base Sepolia Uniswap v4 hook (${opts.hookAddress}) volatility against live ENS (${opts.ensName}) policy guardrails using Groq AI, returning an EIP-191 signed risk assessment logged on Hedera HCS.`,
-        tags: ["defi", "uniswap-v4", "volatility", "risk-oracle", "hedera", "ens"],
+        tags: ["defi", "uniswap-v4", "volatility", "risk-oracle", "hedera", "ens", "erc-8004"],
         examples: [
           "Assess current pool volatility and recommend risk mode",
           "Evaluate swap safety for 0.01 ETH to USDC under current ENS guardrails",
