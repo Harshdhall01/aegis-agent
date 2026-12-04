@@ -2,11 +2,12 @@
   "name": "@aegis/agent",
   "version": "0.1.0",
   "private": true,
-  "description": "AegisAgent: ENS policy reader, Uniswap v4 hook sync, and (later phases) A2A server, x402, Hedera, Groq",
+  "description": "AegisAgent: ENS policy reader, Uniswap v4 hook sync, Hedera HCS/Schedule, Groq Risk Brain, and A2A + x402 Paid Oracle",
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "echo 'agent server: implemented in Phase 3d'",
+    "dev": "tsx src/cli/serve.ts",
+    "serve": "tsx src/cli/serve.ts",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
@@ -14,7 +15,9 @@
     "sync-policy": "tsx src/cli/syncPolicy.ts",
     "hedera-setup": "tsx src/cli/hederaSetup.ts",
     "audit-run": "tsx src/cli/auditRun.ts",
-    "audit-tail": "tsx src/cli/auditTail.ts"
+    "audit-tail": "tsx src/cli/auditTail.ts",
+    "brain-run": "tsx src/cli/brainRun.ts",
+    "x402-demo": "tsx src/cli/x402Demo.ts"
   },
   "dependencies": {
     "@hiero-ledger/sdk": "2.91.0",

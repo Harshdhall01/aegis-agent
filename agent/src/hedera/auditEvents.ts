@@ -9,6 +9,7 @@ export const AUDIT_EVENT_TYPES = [
   "uniswap_quote",
   "risk_decision",
   "x402_receipt",
+  "x402_oracle_query",
   "erc8004_feedback",
   "scheduled_risk_check",
 ] as const;
