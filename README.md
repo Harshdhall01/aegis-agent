@@ -42,12 +42,19 @@ git clone https://github.com/Harshdhall01/aegis-agent.git
 cd aegis-agent
 cp .env.example .env     # fill in your own testnet keys
 npm install
+
+# contracts (needs Foundry)
+cd contracts
+forge install Uniswap/v4-core@v4.0.0 foundry-rs/forge-std
+forge test -vvv
 ```
+
+See [`contracts/README.md`](./contracts/README.md) for hook design, tests and the Base Sepolia deployment steps.
 
 ## Roadmap
 
 - [x] **Phase 1:** Monorepo scaffold, license, env template
-- [ ] **Phase 2:** Foundry setup, `AegisVolatilityGuardHook.sol`, tests, Base Sepolia deploy script
+- [x] **Phase 2:** Foundry setup, `AegisVolatilityGuardHook.sol`, tests, Base Sepolia deploy script
 - [ ] **Phase 3:** Agent server (A2A, x402, Hedera Schedule + HCS, ERC-8004, ENS reader, Uniswap API, Groq risk brain)
 - [ ] **Phase 4:** Next.js command center
 - [ ] **Phase 5:** Testnet deployment, e2e verification checklist, demo
