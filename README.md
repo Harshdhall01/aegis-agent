@@ -78,21 +78,3 @@ All test suites, on-chain checks, and replay metrics can be reproduced directly 
 * **Testnet & Simulation Scope:** All contracts, ENS records, and HBAR transfers execute on **Ethereum Sepolia**, **Base Sepolia**, and **Hedera Testnet**. Interactive fire-drill stress tests and quote previews triggered via the web UI are explicitly labeled **`[SIMULATED]`** when executed against synthetic volatility spikes.
 * **Single-Pool Scope:** Volatility tracking monitors a single `ETH/USDC` pool using a 10-minute EWMA tick delta; large organic trades during sudden macro events can temporarily trigger elevated dynamic fees or breaker reverts until volatility decays.
 * **Uniswap Builder Feedback:** Concrete friction points and improvement proposals from integrating the Uniswap Trading API and v4 hooks are documented in [`FEEDBACK.md`](./FEEDBACK.md).
-
----
-
-## 2.5-Minute Unedited Demo Video Flow (`1x` Speed, No Cuts)
-
-* **0:00 – 0:20 | Thesis & Headline Replay Result:**
-  * Show `README.md` opening thesis and architecture diagram alongside [`https://aegis-agent-psi.vercel.app/`](https://aegis-agent-psi.vercel.app/).
-  * *Narration:* "An AI agent can protect an LP pool, but it can never exceed the permissions its human delegated. In our 20-swap volatile replay, AegisAgent cut toxic LP extraction by 99.8%—saving $9,880—while adding zero extra surcharge to all 15 calm swaps."
-* **0:20 – 1:00 | External Agent Discovers via ENS & Pays via Native HBAR x402:**
-  * Show `oracle.aegis-vault.eth` discovery + click **`Simulate x402 Query`** on the live dashboard (or show `npx tsx agent/src/demo/runAllVerifications.ts` output) and open the HashScan HCS receipt (`0.0.11728906`).
-  * *Narration:* "A consumer agent resolves `oracle.aegis-vault.eth` via ENSIP-26 and ENSIP-31, receives an HTTP 402 invoice, settles in native HBAR on Hedera Testnet, and receives a verified risk quote logged immutably on HCS."
-* **1:00 – 1:40 | Delegated `riskMode` Update vs. EAC Rejection:**
-  * Run `forge test --root contracts --match-contract AegisPermissionedResolverTest -vv` in terminal showing `testAgentCanUpdateRiskModeUnderEAC` passing while `testAgentCannotExceedDelegatedPermissions` reverts on-chain (`EACUnauthorized`) when the agent tries to change `volatilityThreshold`.
-  * *Narration:* "Under Enhanced Access Control on Sepolia, the agent key can switch `riskMode` to `defensive`, but any attempt to raise `volatilityThreshold` reverts on-chain."
-* **1:40 – 2:20 | Side-by-Side Volatile Replay (`[SIMULATED]` Fire-Drill & Base Sepolia Hook):**
-  * Trigger **`Run Volatility Attack Fire-Drill`** on [`https://aegis-agent-psi.vercel.app/`](https://aegis-agent-psi.vercel.app/) and click **`Get Quote`** to show the `beforeSwap` dynamic fee surge and `400 bps` circuit breaker blocking toxic flow on Base Sepolia (`0xb24f8f8a...410C0`).
-* **2:20 – 2:40 | Honest Boundaries & Live Explorer Proofs:**
-  * Highlight the honest security boundaries in `README.md` and show the live explorer tabs (BaseScan `0xb24f8f8a...410C0`, Sepolia Etherscan `0x82B42176...2615`, and HashScan `0.0.11728906`).
