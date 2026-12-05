@@ -1,10 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" width="64" height="72" fill="none">
-  <!-- Outer silver/metallic rim -->
-  <path d="M32 3L8 13.5V34C8 50.8 18.2 65.1 32 69.5C45.8 65.1 56 50.8 56 34V13.5L32 3Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="2"/>
-  <!-- Inner shield left half (royal blue) -->
-  <path d="M32 7.5L12.5 16V34C12.5 48.2 20.8 60.4 32 64.5V7.5Z" fill="#2563EB"/>
-  <!-- Inner shield right half (bright sky blue) -->
-  <path d="M32 7.5L51.5 16V34C51.5 48.2 43.2 60.4 32 64.5V7.5Z" fill="#38BDF8"/>
-  <!-- Subtle inner bevel stroke -->
-  <path d="M32 7.5L12.5 16V34C12.5 48.2 20.8 60.4 32 64.5C43.2 60.4 51.5 48.2 51.5 34V16L32 7.5Z" stroke="#E2E8F0" stroke-width="1.2" stroke-opacity="0.65"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" fill="none">
+  <defs>
+    <linearGradient id="aegisBlue" x1="8" y1="6" x2="56" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="aegisDeep" x1="32" y1="8" x2="56" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0C4A6E"/>
+    </linearGradient>
+  </defs>
+  <!-- Left Half of Two-Tone Blue Shield -->
+  <path d="M32 4L8 14.5V34.5C8 51.2 18.2 66.1 32 70V4Z" fill="url(#aegisBlue)"/>
+  <!-- Right Half of Two-Tone Blue Shield -->
+  <path d="M32 4L56 14.5V34.5C56 51.2 45.8 66.1 32 70V4Z" fill="url(#aegisDeep)"/>
+  <!-- Inner Shield Rim -->
+  <path d="M32 9.5L13.5 17.8V34.2C13.5 47.9 21.6 60.2 32 64.1C42.4 60.2 50.5 47.9 50.5 34.2V17.8L32 9.5Z" stroke="#E0F2FE" stroke-width="1.75" stroke-opacity="0.65"/>
+  <!-- Crisp Geometric 'A' Monogram -->
+  <path d="M32 21L21.5 47H26.8L29.1 41H34.9L37.2 47H42.5L32 21ZM30.6 36.6L32 32.7L33.4 36.6H30.6Z" fill="#FFFFFF"/>
 </svg>
